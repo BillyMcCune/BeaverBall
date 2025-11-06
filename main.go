@@ -5,26 +5,23 @@ import (
 	"log"
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/ebitenutil"
+	resources 
 )
 
 type Game struct {
 	count int
 }
 
-type dV struct {
-	x float64
-	y float64
-}
+const(
+	tileSize = 16
+	screenWidth = 240
+	screenHeight = 320
+	ballSize = 8
+	platformWidth = 16
+	platformHeight = 6
+)
 
 
-type ball struct {
-	x float64
-	y float64
-	speed float64
-	height int16
-	width int16
-	image *ebiten.Image 
-}
 
 func (g *Game) Update() error {
 	g.count++
@@ -32,11 +29,12 @@ func (g *Game) Update() error {
 }
 
 func (g *Game) Draw(screen *ebiten.Image) {
-	ebitenutil.DebugPrint(screen, "Hello, World!")
-	var myImage *ebiten.Image = ebiten.NewImage(50, 50)
-	myImage.Fill(color.White)
-	op := &ebiten.DrawImageOptions{}
-	op.GeoM.Translate(float64(10+(g.count)), float64(10+g.count))
+	ebitenutil.DebugPrint(screen, "Whoah a ball!")
+	var myBall *ball
+	myBall.image = ebiten.NewImage(10,10)
+	myBall.image.Fill(color.Black)
+	myBall.
+
 	screen.DrawImage(myImage, op)
 }
 
